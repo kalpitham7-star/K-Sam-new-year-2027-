@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, K-Sam</title>
+  <style>
+    :root {
+      --bg-1: #1f1047;
+      --bg-2: #5b1d7a;
+      --bg-3: #d63c7b;
+      --text: #fff8fc;
+      --muted: #f5daf0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 14%, rgba(255, 118, 177, 0.58), transparent 45%),
+        radial-gradient(circle at 86% 20%, rgba(96, 211, 255, 0.38), transparent 45%),
+        radial-gradient(circle at 50% 96%, rgba(255, 170, 66, 0.48), transparent 52%),
+        linear-gradient(155deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #sparkles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 410px;
+      border-radius: 30px;
+      padding: 22px 20px 20px;
+      background: linear-gradient(165deg, rgba(35, 21, 69, 0.93), rgba(17, 10, 35, 0.96));
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.58),
+        0 0 44px rgba(255, 107, 157, 0.26);
+      overflow: hidden;
+    }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .progress span {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .progress span.active {
+      background: linear-gradient(90deg, #ff7eb3, #ffd166, #60d3ff);
+      box-shadow: 0 0 12px rgba(255, 177, 110, 0.75);
+    }
+
+    .progress span.done {
+      background: rgba(255, 209, 102, 0.65);
+    }
+
+    .top-art {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(90deg, #ff5e8e, #ff9966);
+      box-shadow: 0 6px 20px rgba(255, 94, 142, 0.42);
+      margin-top: 6px;
+    }
+
+    .scene-svg {
+      width: 145px;
+      height: 112px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    h1 {
+      font-size: clamp(27px, 7vw, 34px);
+      line-height: 1.12;
+      font-weight: 850;
+      background: linear-gradient(95deg, #ffe885, #ffb8dc, #fff8d6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(255, 209, 102, 0.35));
+      margin-bottom: 12px;
+    }
+
+    .slide-copy {
+      font-size: 16.5px;
+      line-height: 1.56;
+      color: var(--muted);
+      min-height: 165px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .polaroid-wrap {
+      margin-top: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .polaroid {
+      width: 184px;
+      background: #fff9f5;
+      color: #2b193d;
+      padding: 8px 8px 18px;
+      border-radius: 7px;
+      transform: rotate(5deg);
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.48),
+        0 0 24px rgba(255, 209, 102, 0.35);
+      position: relative;
+      animation: polaroidFloat 3.8s ease-in-out infinite;
+    }
+
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 64px;
+      height: 18px;
+      background: rgba(255, 232, 163, 0.85);
+      border-radius: 2px;
+    }
+
+    .polaroid-art {
+      width: 100%;
+      height: 122px;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 6px;
+      color: #6b3b6e;
+    }
+
+    @keyframes polaroidFloat {
+      0%, 100% { transform: rotate(5deg) translateY(0px); }
+      50% { transform: rotate(3.2deg) translateY(-5px); }
+    }
+
+    /* Animated SVG helpers */
+    .lantern-sway {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: sway 3s ease-in-out infinite;
+    }
+    .lantern-sway.delay { animation-delay: -1.4s; }
+
+    .firework-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popGlow 2.4s ease-in-out infinite;
+    }
+
+    .couple-bob {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    .bulb-blink {
+      animation: blink 1.6s ease-in-out infinite alternate;
+    }
+    .bulb-blink.b2 { animation-delay: 0.45s; }
+    .bulb-blink.b3 { animation-delay: 0.9s; }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes popGlow {
+      0%, 100% { transform: scale(0.78); opacity: 0.55; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes blink {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 4;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    #prevBtn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    #prevBtn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    #nextBtn {
+      background: linear-gradient(90deg, #ff6b9d, #ff9f1c);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 123, 41, 0.45);
+    }
+
+    .counter {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sparkles"></canvas>
+
+  <main class="phone-frame">
+    <div class="progress" id="progressBar" aria-label="Slide progress"></div>
+
+    <div class="top-art">
+      <div class="badge" id="badge">SLIDE 1 • NEW YEAR</div>
+      <div id="sceneArt"></div>
+    </div>
+
+    <h1 id="heading">Happy New Year, K-Sam ✨</h1>
+    <p class="slide-copy" id="copy"></p>
+
+    <div class="polaroid-wrap">
+      <figure class="polaroid">
+        <div id="polaroidArt"></div>
+        <figcaption class="polaroid-caption" id="photoCaption">Starting Bright ✨</figcaption>
+      </figure>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" type="button">Back</button>
+      <span class="counter" id="counter">1 / 8</span>
+      <button id="nextBtn" type="button">Next</button>
+    </div>
+  </main>
+
+  <script>
+    const slides = [
+      {
+        badge: "SLIDE 1 • NEW YEAR",
+        heading: "Happy New Year, K-Sam ✨",
+        copy: "Even though miles still separate us and we haven't had our first real hug yet, entering a brand-new year with you in my corner makes every single day feel brighter, warmer, and worth looking forward to.",
+        caption: "Starting Bright ✨",
+        theme: ["#ff7eb3", "#ffd166", "#60d3ff"]
+      },
+      {
+        badge: "SLIDE 2 • WISHES",
+        heading: "More Laughs Ahead",
+        copy: "May this year bring late-night calls that feel way too short, inside jokes, and moments that make you smile before you even open my messages.",
+        caption: "Good Vibes Only",
+        theme: ["#ff9f1c", "#ff5e8e", "#c77dff"]
+      },
+      {
+        badge: "SLIDE 3 • CLOSER",
+        heading: "Closing the Distance",
+        copy: "Every day on the calendar is one day closer to finally meeting in person and trading screen time for real memories.",
+        caption: "Counting Down",
+        theme: ["#60d3ff", "#b8f2e6", "#ff7eb3"]
+      },
+      {
+        badge: "SLIDE 4 • DREAMS",
+        heading: "Big Goals, Soft Days",
+        copy: "Wishing you courage for every dream you chase and plenty of calm, cozy evenings to rest when the week gets heavy.",
+        caption: "Shine On",
+        theme: ["#ffd166", "#f78c6b", "#9b5de5"]
+      },
+      {
+        badge: "SLIDE 5 • GRATITUDE",
+        heading: "Grateful for You",
+        copy: "Thank you for the patience, the energy, and the way you turn ordinary days into something memorable.",
+        caption: "Always Cheering",
+        theme: ["#ff6b9d", "#ffc6ff", "#ffd166"]
+      },
+      {
+        badge: "SLIDE 6 • ADVENTURE",
+        heading: "New Chapters",
+        copy: "Here is to new places, new songs on repeat, and adventures we will still be talking about years from now.",
+        caption: "Next Stop",
+        theme: ["#00bbf9", "#fee440", "#f15bb5"]
+      },
+      {
+        badge: "SLIDE 7 • PROMISE",
+        heading: "In Your Corner",
+        copy: "No matter how busy the year gets, you always have someone rooting for your wins and celebrating your growth.",
+        caption: "Team K-Sam",
+        theme: ["#ff99c8", "#fcf6bd", "#a9def9"]
+      },
+      {
+        badge: "SLIDE 8 • CHEERS",
+        heading: "To Our Best Year Yet 🎆",
+        copy: "Raise a cup to fresh starts, golden sparks, and a year full of reasons to say it was all worth it.",
+        caption: "Happy New Year!",
+        theme: ["#ffd166", "#ff5e8e", "#60d3ff"]
+      }
+    ];
+
+    let index = 0;
+
+    const progressEl = document.getElementById("progressBar");
+    const badgeEl = document.getElementById("badge");
+    const headingEl = document.getElementById("heading");
+    const copyEl = document.getElementById("copy");
+    const sceneArtEl = document.getElementById("sceneArt");
+    const polaroidArtEl = document.getElementById("polaroidArt");
+    const captionEl = document.getElementById("photoCaption");
+    const counterEl = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function buildSceneSVG(theme) {
+      const [c1, c2, c3] = theme;
+      return `
+        <svg class="scene-svg" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+          <g class="lantern-sway">
+            <line x1="22" y1="0" x2="22" y2="18" stroke="#ffd166" stroke-width="2"/>
+            <rect x="11" y="18" width="22" height="28" rx="11" fill="${c1}"/>
+            <line x1="22" y1="46" x2="22" y2="54" stroke="#ffd166" stroke-width="2"/>
+          </g>
+          <g class="lantern-sway delay">
+            <line x1="54" y1="0" x2="54" y2="12" stroke="#ffd166" stroke-width="2"/>
+            <rect x="45" y="12" width="18" height="22" rx="9" fill="${c2}"/>
+          </g>
+          <g class="firework-pop">
+            <circle cx="128" cy="28" r="3" fill="${c2}"/>
+            <path d="M128 12 V44 M112 28 H144 M117 17 L139 39 M139 17 L117 39" stroke="${c3}" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g class="couple-bob">
+            <!-- Left character -->
+            <circle cx="66" cy="64" r="11" fill="#ffd6ba"/>
+            <path d="M55 61 Q66 49 77 61 Z" fill="#3a244b"/>
+            <path d="M52 104 Q54 78 66 78 Q74 78 76 104 Z" fill="#5bc0eb"/>
+            <!-- Right character -->
+            <circle cx="96" cy="66" r="10.5" fill="#ffe0cc"/>
+            <path d="M85 64 Q96 52 107 64 Q109 78 104 82 L88 82 Q83 78 85 64 Z" fill="#5a2a4c"/>
+            <path d="M84 104 Q86 80 96 80 Q106 80 108 104 Z" fill="#ff7eb3"/>
+            <!-- Warm mugs -->
+            <rect x="73" y="81" width="9" height="8" rx="2" fill="#fff8f0"/>
+            <rect x="83" y="81" width="9" height="8" rx="2" fill="#fff8f0"/>
+          </g>
+          <path d="M118 76 L146 66 L133 88 L129 79 Z" fill="${c2}"/>
+          <path d="M12 88 Q20 78 28 88 Q36 98 44 88" fill="none" stroke="#ff8fab" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function buildPolaroidSVG(theme, idx) {
+      const [c1, c2, c3] = theme;
+      return `
+        <svg class="polaroid-art" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pg${idx}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="55%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="160" fill="url(#pg${idx})"/>
+          <path d="M0 18 Q60 36 120 18 T240 18" fill="none" stroke="#fff9e6" stroke-width="2.5"/>
+          <circle cx="38" cy="24" r="5" fill="#fff3b0" class="bulb-blink"/>
+          <circle cx="96" cy="27" r="5" fill="#ffccd5" class="bulb-blink b2"/>
+          <circle cx="154" cy="24" r="5" fill="#caf0f8" class="bulb-blink b3"/>
+          <circle cx="206" cy="21" r="5" fill="#fff3b0" class="bulb-blink"/>
+          <g class="couple-bob">
+            <circle cx="102" cy="86" r="16" fill="#ffd6ba"/>
+            <path d="M85 82 Q102 64 119 82 Z" fill="#2c193d"/>
+            <path d="M82 150 Q86 108 102 108 Q118 108 122 150 Z" fill="#3a244b"/>
+            <circle cx="138" cy="89" r="15" fill="#ffe0cc"/>
+            <path d="M122 86 Q138 68 154 86 Q156 106 150 112 L126 112 Q120 106 122 86 Z" fill="#6b2d5c"/>
+            <path d="M120 150 Q124 112 138 112 Q152 112 156 150 Z" fill="#ff5e8e"/>
+            <path d="M114 106 Q120 98 126 106 Q120 115 114 106 Z" fill="#ff2e63"/>
+          </g>
+          <text x="195" y="138" font-size="22" fill="#fff" opacity="0.9">✦</text>
+        </svg>
+      `;
+    }
+
+    function renderProgress() {
+      progressEl.innerHTML = "";
+      slides.forEach((_, i) => {
+        const seg = document.createElement("span");
+        if (i < index) seg.className = "done";
+        if (i === index) seg.className = "active";
+        seg.addEventListener("click", () => {
+          index = i;
+          render();
+        });
+        progressEl.appendChild(seg);
+      });
+    }
+
+    function render() {
+      const s = slides[index];
+      badgeEl.textContent = s.badge;
+      headingEl.textContent = s.heading;
+      copyEl.textContent = s.copy;
+      captionEl.textContent = s.caption;
+      counterEl.textContent = `${index + 1} / ${slides.length}`;
+
+      sceneArtEl.innerHTML = buildSceneSVG(s.theme);
+      polaroidArtEl.innerHTML = buildPolaroidSVG(s.theme, index);
+
+      prevBtn.disabled = index === 0;
+      nextBtn.textContent = index === slides.length - 1 ? "Replay" : "Next";
+      renderProgress();
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (index > 0) {
+        index--;
+        render();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      index = index < slides.length - 1 ? index + 1 : 0;
+      render();
+    });
+
+    render();
+
+    const canvas = document.getElementById("sparkles");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const palette = ["#ffd166", "#ff6b9d", "#60d3ff", "#c77dff", "#ffffff"];
+
+    function createParticles(count = 85) {
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 3.5,
+        vy: 0.35 + Math.random() * 0.9,
+        vx: (Math.random() - 0.5) * 0.55,
+        alpha: Math.random(),
+        delta: 0.012 + Math.random() * 0.025,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      }));
+    }
+    createParticles();
+
+    function drawSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.y -= p.vy;
+        p.x += p.vx;
+        p.alpha += p.delta;
+        if (p.alpha <= 0.1 || p.alpha >= 1) p.delta *= -1;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(drawSparkles);
+    }
+    drawSparkles();
+  </script>
+</body>
+</html>
